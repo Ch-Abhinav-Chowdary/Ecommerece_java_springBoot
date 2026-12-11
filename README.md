@@ -1,232 +1,228 @@
-<a href="https://trendshift.io/repositories/151" target="_blank"><img src="https://trendshift.io/api/badge/repositories/151" alt="jaygajera17%2FE-commerce-project-springBoot | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
+# E-Commerce Web Application (Spring Boot + JSP + Hibernate)
 
-# E-commerce Spring Boot (JSP + Hibernate)
+A server-rendered Java e-commerce web application built with **Spring Boot 2.6.4**, **Spring MVC**, **Spring Security**, **Hibernate ORM**, and **JSP/JSTL**, backed by **MySQL**. It follows a layered MVC architecture (`controller` -> `services` -> `dao` -> `models`) with separate security filter chains for customer and admin workflows.
 
-Production-oriented Java e-commerce web application built with Spring Boot, JSP, Spring Security, and Hibernate SessionFactory.
+## Features
 
-This project follows a layered MVC architecture and supports role-based access for admin and customer workflows.
-
-<br/><br/>
-
-<h1>🛒 E-Commerce Spring Boot</h1>
- 
-<p>A production-oriented Java e-commerce web application built with Spring Boot, JSP, Spring Security, and Hibernate — featuring role-based access for admin and customer workflows.</p>
-<br/>
-<!-- Badges Row 1: Community -->
-<p>
-  <a href="https://github.com/jaygajera17/E-commerce-project-springBoot/stargazers">
-    <img src="https://img.shields.io/github/stars/jaygajera17/E-commerce-project-springBoot?style=flat-square&logo=github&labelColor=1a1a2e&color=f5a623&label=Stars" alt="Stars"/>
-  </a>
-  <a href="https://github.com/jaygajera17/E-commerce-project-springBoot/network/members">
-    <img src="https://img.shields.io/github/forks/jaygajera17/E-commerce-project-springBoot?style=flat-square&logo=github&labelColor=1a1a2e&color=4a90d9&label=Forks" alt="Forks"/>
-  </a>
-  <a href="https://github.com/jaygajera17/E-commerce-project-springBoot/issues">
-    <img src="https://img.shields.io/github/issues/jaygajera17/E-commerce-project-springBoot?style=flat-square&logo=github&labelColor=1a1a2e&color=e05c5c&label=Issues" alt="Issues"/>
-  </a>
-  <a href="https://github.com/jaygajera17/E-commerce-project-springBoot/pulls">
-    <img src="https://img.shields.io/github/issues-pr/jaygajera17/E-commerce-project-springBoot?style=flat-square&logo=github&labelColor=1a1a2e&color=8e44ad&label=Pull+Requests" alt="Pull Requests"/>
-  </a>
-  <a href="https://github.com/jaygajera17/E-commerce-project-springBoot/graphs/contributors">
-    <img src="https://img.shields.io/github/contributors/jaygajera17/E-commerce-project-springBoot?style=flat-square&logo=github&labelColor=1a1a2e&color=27ae60&label=Contributors" alt="Contributors"/>
-  </a>
-</p>
-
-<br/>
-
-## Highlights
-
-- Server-rendered e-commerce app (JSP views)
-- Spring Security authentication and role-based authorization
-- Custom Hibernate SessionFactory configuration (non-Spring-Data JPA runtime)
-- MySQL-backed persistence with DAO and service layers
-- Admin modules for products, categories, and customer listing
-- User modules for registration, login, profile management, and product browsing
-- Jenkins pipeline file included for CI/CD bootstrap
+- **Role-Based Authentication & Security**
+  - Dual Spring Security filter chains separating customer (`/**`) and admin (`/admin/**`) routes.
+  - BCrypt password hashing (`BCryptPasswordEncoder`) with automatic migration of legacy plain-text passwords on user lookup.
+  - Custom `403` access-denied handling (`403.jsp`).
+- **Customer Workflows**
+  - User registration (`ROLE_NORMAL`), login, and logout.
+  - Browse available products on the home page (`/`) and catalog page (`/user/products`).
+  - View and update user profile details (`/profileDisplay`, `/updateuser`).
+- **Admin Workflows**
+  - Dedicated admin login (`/admin/login`) and dashboard (`/admin/`, `/admin/Dashboard`).
+  - Full category management: view, create, update, and delete categories.
+  - Full product management: view, create, update, and delete products with category association, price, weight, quantity, image URL, and description.
+  - View registered customer accounts (`/admin/customers`) and update admin profile.
+- **Persistence & Data Model**
+  - Custom Hibernate `LocalSessionFactoryBean` and `HibernateTransactionManager` configuration (with `HibernateJpaAutoConfiguration` excluded).
+  - Entity models for `User` (`CUSTOMER`), `Category` (`CATEGORY`), `Product` (`PRODUCT`), `Cart` (`CART`), and `CartProduct` (`CART_PRODUCT` using composite key `CartProductId`).
+  - Sample SQL seed script (`basedata.sql`) for initial categories, users, and products.
 
 ## Tech Stack
 
-<p>
-  <img src="https://img.shields.io/badge/Java-11-ED8B00?style=flat-square&logo=openjdk&logoColor=white&labelColor=1a1a2e" alt="Java 11"/>
-  <img src="https://img.shields.io/badge/Spring%20Boot-2.6.4-6DB33F?style=flat-square&logo=springboot&logoColor=white&labelColor=1a1a2e" alt="Spring Boot"/>
-  <img src="https://img.shields.io/badge/Spring%20Security-5.x-6DB33F?style=flat-square&logo=springsecurity&logoColor=white&labelColor=1a1a2e" alt="Spring Security"/>
-  <img src="https://img.shields.io/badge/Hibernate-ORM-59666C?style=flat-square&logo=hibernate&logoColor=white&labelColor=1a1a2e" alt="Hibernate"/>
-  <img src="https://img.shields.io/badge/MySQL-8.x-4479A1?style=flat-square&logo=mysql&logoColor=white&labelColor=1a1a2e" alt="MySQL"/>
-  <img src="https://img.shields.io/badge/Maven-Build-C71A36?style=flat-square&logo=apachemaven&logoColor=white&labelColor=1a1a2e" alt="Maven"/>
-</p>
-
-- Java 11
-- Spring Boot 2.6.4
-- Spring MVC
-- Spring Security
-- Hibernate ORM (via `LocalSessionFactoryBean`)
-- JSP + JSTL + Tomcat Jasper
-- MySQL 8 connector
-- Maven
+- **Language:** Java 11
+- **Framework:** Spring Boot 2.6.4 (`spring-boot-starter-web`, `spring-boot-starter-security`, `spring-boot-starter-data-jpa`, `spring-boot-devtools`)
+- **ORM:** Hibernate 5 (configured via `LocalSessionFactoryBean` in `HibernateConfiguration`)
+- **Views:** JSP, JSTL, embedded Tomcat Jasper (`tomcat-embed-jasper`)
+- **Database:** MySQL 8 (`mysql-connector-java` 8.0.33)
+- **Testing:** JUnit 5 (`junit-jupiter` 5.10.0), `spring-boot-starter-test`
+- **Build Tool:** Maven (with Maven Wrapper `mvnw` / `mvnw.cmd`)
 
 ## Project Structure
 
 ```text
-src/main/java/com/jtspringproject/JtSpringProject/
-  configuration/     # Security config
-  controller/        # MVC controllers
-  dao/               # Data access layer
-  models/            # Entities
-  services/          # Business layer
-  repository/        # Spring Data repository (partial)
-  HibernateConfiguration.java
-  JtSpringProjectApplication.java
-src/main/resources/
-  application.properties
-src/main/webapp/views/
-  *.jsp
-basedata.sql
-pom.xml
+java_pp/
+├── src/
+│   ├── main/
+│   │   ├── java/com/jtspringproject/JtSpringProject/
+│   │   │   ├── configuration/
+│   │   │   │   ├── PasswordEncoderConfig.java       # BCryptPasswordEncoder bean
+│   │   │   │   └── SecurityConfiguration.java       # Admin & User SecurityFilterChains + UserDetailsService
+│   │   │   ├── controller/
+│   │   │   │   ├── AdminController.java             # Admin dashboard, categories, products, customers, profile
+│   │   │   │   ├── ErrorController.java             # /403 access denied handler
+│   │   │   │   └── UserController.java              # Auth, home, product browsing, customer profile
+│   │   │   ├── dao/
+│   │   │   │   ├── cartDao.java
+│   │   │   │   ├── cartProductDao.java
+│   │   │   │   ├── categoryDao.java
+│   │   │   │   ├── productDao.java
+│   │   │   │   └── userDao.java
+│   │   │   ├── models/
+│   │   │   │   ├── Cart.java
+│   │   │   │   ├── CartProduct.java
+│   │   │   │   ├── CartProductId.java               # @Embeddable composite key
+│   │   │   │   ├── Category.java
+│   │   │   │   ├── Product.java
+│   │   │   │   └── User.java                        # Mapped to CUSTOMER table
+│   │   │   ├── services/
+│   │   │   │   ├── cartService.java
+│   │   │   │   ├── categoryService.java
+│   │   │   │   ├── productService.java
+│   │   │   │   └── userService.java
+│   │   │   ├── HibernateConfiguration.java          # DataSource, SessionFactory, HibernateTransactionManager
+│   │   │   └── JtSpringProjectApplication.java      # Entry point (excludes HibernateJpaAutoConfiguration)
+│   │   ├── resources/
+│   │   │   ├── Product Images/
+│   │   │   └── application.properties               # Server, JSP view resolver, Hibernate & MySQL config
+│   │   └── webapp/views/                            # JSP views (index, userLogin, register, adminHome, etc.)
+│   └── test/
+│       └── java/com/jtspringproject/JtSpringProject/
+│           ├── models/
+│           │   ├── CartProductIdTest.java
+│           │   └── CartProductTest.java
+│           └── JtSpringProjectApplicationTests.java
+├── basedata.sql                                     # Schema & sample seed data for ecommjava DB
+├── jenkins file                                     # Jenkins declarative CI/CD pipeline
+├── mvnw / mvnw.cmd                                  # Maven Wrapper scripts
+├── pom.xml                                          # Maven dependencies and build configuration
+└── roadmap.md                                       # Project modernization & feature roadmap
 ```
 
 ## Getting Started
 
 ### Prerequisites
 
-- Java 11+
-- Maven 3.8+
-- MySQL or MariaDB
+- **Java:** JDK 11+
+- **Database:** MySQL 8.x (or MariaDB)
+- **Build Tool:** Maven 3.8+ (optional if using the included `./mvnw` / `mvnw.cmd` wrapper)
 
-### 1) Clone and move into project
+### 1. Configure Database Properties
 
-```bash
-git clone https://github.com/jaygajera17/E-commerce-project-springBoot.git
-cd E-commerce-project-springBoot
-```
-
-### 2) Configure database
-
-Update `src/main/resources/application.properties`:
+Edit `src/main/resources/application.properties` with your MySQL credentials:
 
 ```properties
-db.driver=com.mysql.cj.jdbc.Driver
-db.url=jdbc:mysql://localhost:3306/ecommjava?createDatabaseIfNotExist=true
-db.username=your_db_user
-db.password=your_db_password
+server.port=8080
+spring.mvc.view.prefix=/views/
+spring.mvc.view.suffix=.jsp
 
 hibernate.dialect=org.hibernate.dialect.MySQL5Dialect
 hibernate.show_sql=true
 hibernate.hbm2ddl.auto=update
+
+db.driver=com.mysql.cj.jdbc.Driver
+db.url=jdbc:mysql://localhost:3306/ecommjava?createDatabaseIfNotExist=true
+db.username=root
+db.password=your_mysql_password
 entitymanager.packagesToScan=com
 ```
 
-### 3) Optional: seed sample data
+### 2. Optional: Seed Sample Data
 
-Run `basedata.sql` against your database if you want initial categories/users/products.
-
-Note: sample credentials in `basedata.sql` are development-only defaults.
-
-### 4) Run the app
+Run `basedata.sql` in MySQL to initialize the `ecommjava` database with sample categories, products, and development users:
 
 ```bash
-mvn clean package
-mvn spring-boot:run
+mysql -u root -p < basedata.sql
 ```
 
-App URL: http://localhost:8080/
+Default development accounts in `basedata.sql`:
 
-## IDE Notes (IntelliJ)
+| Role | Username | Email | Password |
+| :--- | :--- | :--- | :--- |
+| `ROLE_ADMIN` | `admin` | `admin@nyan.cat` | `123` |
+| `ROLE_NORMAL` | `lisa` | `lisa@gmail.com` | `765` |
 
-If JSP views are not resolved, set the run configuration working directory to `$MODULE_WORKING_DIR$`.
+> **Note:** Seeded passwords in `basedata.sql` are plain-text for local setup only; `userService` automatically encodes them with BCrypt the first time the user is loaded.
 
-## Core Endpoints
+### 3. Build and Run
 
-### Public/User
+Using the Maven Wrapper (Linux/macOS):
 
-- `/`
-- `/login`
-- `/register`
-- `/newuserregister`
-- `/user/products`
-- `/profileDisplay`
+```bash
+./mvnw clean package
+./mvnw spring-boot:run
+```
 
-### Admin
+On Windows PowerShell / CMD:
 
-- `/admin/`
-- `/admin/Dashboard`
-- `/admin/products`
-- `/admin/categories`
-- `/admin/customers`
+```powershell
+.\mvnw.cmd clean package
+.\mvnw.cmd spring-boot:run
+```
+
+Once started, open:
+- **Customer Portal:** `http://localhost:8080/`
+- **Admin Login:** `http://localhost:8080/admin/login`
+
+### IDE Note (IntelliJ IDEA)
+
+If JSP views return `404` when running from IntelliJ IDEA, set the Run Configuration **Working Directory** to `$MODULE_WORKING_DIR$` so `src/main/webapp/views/` is resolved properly.
+
+## Routes & Endpoints
+
+### Public & Customer Routes (`UserController`, `ErrorController`)
+
+| Method | Path | Access | Description |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/login` | Public | Customer login page (`userLogin.jsp`) |
+| `POST` | `/userloginvalidate` | Public | Spring Security login processing URL |
+| `GET` | `/register` | Public | Customer registration page (`register.jsp`) |
+| `POST` | `/newuserregister` | Public | Registers a new customer with `ROLE_NORMAL` |
+| `GET` | `/` | `ROLE_USER` | Customer home page with product listing (`index.jsp`) |
+| `GET` | `/user/products` | `ROLE_USER` | Customer product catalog (`uproduct.jsp`) |
+| `GET` | `/profileDisplay` | `ROLE_USER` | Display customer profile edit form (`updateProfile.jsp`) |
+| `POST` | `/updateuser` | `ROLE_USER` | Update customer profile and refresh security principal |
+| `GET` | `/logout` | Authenticated | Logs out customer and redirects to `/login` |
+| `GET` | `/403` | Authenticated | Access denied view (`403.jsp`) |
+
+### Admin Routes (`AdminController`)
+
+| Method | Path | Access | Description |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/admin/login` | Public | Admin login page (`adminlogin.jsp`) |
+| `POST` | `/admin/loginvalidate` | Public | Spring Security admin login processing URL |
+| `GET` | `/admin/`, `/admin/Dashboard` | `ROLE_ADMIN` | Admin dashboard (`adminHome.jsp`) |
+| `GET` | `/admin/index` | `ROLE_ADMIN` | Admin index view |
+| `GET` | `/admin/categories` | `ROLE_ADMIN` | List all categories (`categories.jsp`) |
+| `POST` | `/admin/categories` | `ROLE_ADMIN` | Create a new category |
+| `POST` | `/admin/categories/update` | `ROLE_ADMIN` | Update category name |
+| `POST` | `/admin/categories/delete` | `ROLE_ADMIN` | Delete category by ID |
+| `GET` | `/admin/products` | `ROLE_ADMIN` | List all products (`products.jsp`) |
+| `GET` / `POST` | `/admin/products/add` | `ROLE_ADMIN` | Render add-product form (`productsAdd.jsp`) / save product |
+| `GET` / `POST` | `/admin/products/update/{id}` | `ROLE_ADMIN` | Render update form (`productsUpdate.jsp`) / update product |
+| `POST` | `/admin/products/delete` | `ROLE_ADMIN` | Delete product by ID |
+| `GET` | `/admin/customers` | `ROLE_ADMIN` | View all registered customers (`displayCustomers.jsp`) |
+| `GET` | `/admin/profileDisplay` | `ROLE_ADMIN` | Display admin profile edit form |
+| `POST` | `/admin/updateuser` | `ROLE_ADMIN` | Update admin profile |
+| `GET` | `/admin/logout` | `ROLE_ADMIN` | Logs out admin and redirects to `/admin/login` |
 
 ## Security Model
 
-- Admin routes under `/admin/**` require role `ADMIN`
-- User routes require role `USER`
-- Login pages:
-  - Admin: `/admin/login`
-  - User: `/login`
-- CSRF protection is enabled for form submissions
+- `SecurityConfiguration` defines two ordered `SecurityFilterChain` beans:
+  1. `@Order(1)` `AdminConfigurationAdapter`: secures `/admin/**` (except `/admin/login`) for role `ADMIN`.
+  2. `@Order(2)` `UserConfigurationAdapter`: secures all other routes (`/**`, except `/login`, `/register`, `/newuserregister`) for role `USER`.
+- `UserDetailsService` maps `ROLE_ADMIN` in the `CUSTOMER` table to Spring Security role `ADMIN`, and all other user roles (such as `ROLE_NORMAL`) to `USER`.
+- CSRF protection is enabled by default for form submissions.
 
-## Build and Test
+## Testing
+
+Run the test suite with Maven:
 
 ```bash
-mvn clean verify
+./mvnw test
 ```
 
-Notes:
+Or run a full verification build:
 
-- `mvn test` requires a reachable database because context startup initializes Hibernate and datasource beans.
+```bash
+./mvnw clean verify
+```
 
-## CI/CD
+Current tests include:
+- `CartProductTest` and `CartProductIdTest` (unit tests for cart composite key and entity mapping).
+- `JtSpringProjectApplicationTests` (`@SpringBootTest` context load test — requires a running MySQL instance matching `application.properties`).
 
-A Jenkins pipeline is included in `jenkins file` with stages for:
+## CI/CD & Roadmap
 
-- Checkout
-- Build
-- Test
-- Deploy (template placeholder)
-
-Adjust branch, deployment steps, and credentials for your environment.
+- **CI/CD:** A declarative Jenkins pipeline is provided in `jenkins file` with `Checkout`, `Build`, `Test`, and `Deploy` stages.
+- **Roadmap:** See [roadmap.md](roadmap.md) for planned improvements (Docker Compose setup, Java 17 / Spring Boot 3 migration, full cart/checkout workflows, and expanded test coverage).
 
 ## Troubleshooting
 
-- `Could not resolve placeholder 'db.driver'`:
-  - Ensure all `db.*` keys exist in `application.properties`
-- JSP pages not rendering:
-  - Verify working directory and `spring.mvc.view.prefix=/views/`
-- Tests failing on startup:
-  - Start MySQL and verify connection credentials first
-
-## Screenshots
-
-![Preview 1](https://github.com/jaygajera17/E-commerce-project-springBoot/assets/81226571/02a04d3c-1fc9-418c-b231-639f6525d07e)
-![Preview 2](https://github.com/jaygajera17/E-commerce-project-springBoot/assets/81226571/24c4451b-43a6-4c23-a78a-786eab4303b0)
-![Preview 3](https://github.com/jaygajera17/E-commerce-project-springBoot/assets/81226571/93c1baeb-326c-450f-867e-a883900a6644)
-
-## Roadmap
-
-See the full roadmap in [roadmap.md](roadmap.md).
-
-Current priorities:
-
-- Solid foundation: CI, Docker Compose, contribution workflow, and test coverage.
-- Complete e-commerce domain: cart, checkout, auth, search, and API docs.
-- Industry patterns: caching, concurrency control, observability, and scalability.
-- Long-term architecture: event-driven patterns and microservice decomposition guide.
-
-## Demo
-
-demo video: https://youtu.be/c6WWdINWSlI
-
-## ⭐ Support This Project
-
-If this project helped you, please consider giving it a star on GitHub.
-Your support helps improve visibility and motivates future maintenance.
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=jaygajera17%2FE-commerce-project-springBoot&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=jaygajera17/E-commerce-project-springBoot&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=jaygajera17/E-commerce-project-springBoot&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=jaygajera17/E-commerce-project-springBoot&type=date&legend=top-left" />
- </picture>
-</a>
-
-<div align="center">
-  <sub>Built as a college project · Grown into a community resource · Maintained with ❤️</sub>
-</div>
+- **`Could not resolve placeholder 'db.driver'` (or Hibernate bean failure):** Verify all `db.*` and `hibernate.*` keys are present in `src/main/resources/application.properties`.
+- **Tests fail on startup:** Ensure MySQL is running and the credentials in `application.properties` are valid before running `mvn test`.
+- **JSP views return 404:** Confirm `spring.mvc.view.prefix=/views/` and `spring.mvc.view.suffix=.jsp` are configured and your IDE working directory is set to the `java_pp` module root.
